@@ -1,6 +1,6 @@
 # Privacy policy: Transcripts for Dreaming
 
-_Last updated: December 28, 2026_
+_Last updated: December 29, 2026_
 
 Transcripts for Dreaming does not collect, sell or share any personal data. There is no server, and there are no analytics or tracking.
 
@@ -15,7 +15,7 @@ Transcripts for Dreaming does not collect, sell or share any personal data. Ther
 
 Everything is stored only in your browser (`chrome.storage.local`):
 
-- **Settings:** your choices for stills and the "next N minutes" slider.
+- **Settings:** your choices in the popup (stills, theater mode, prompt, new/rare words) and the last lengths of time you typed.
 - **Word history:** for each language, how many of your watched videos contained each word, plus which videos were counted. It never contains transcript text. You can delete it in the popup.
 - **Export history:** the date, title, number of videos, minutes, word count and format of each export. It never contains transcript text. You can view it, download it or clear it from the popup.
 - **Recent transcripts:** the last 5, kept so that reloading a transcript tab still works. Older ones are deleted automatically.

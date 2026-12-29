@@ -46,8 +46,14 @@
 ## Before publishing
 
 - [ ] Replace the placeholder Firefox (gecko) id in `manifest.json`.
-- [ ] Read Dreaming's terms of service.
-- [ ] Take the store screenshots and host PRIVACY.md (see the checklist in README.md).
+- [ ] **Resolve Dreaming's terms of use before submitting** (<https://www.dreaming.com/termsofuse>, updated Dec 28, 2026). Read on Dec 29. Possible conflicts:
+  - **"Collect it"** bans robots, scrapers or other automated tools that gather videos or subtitles. The word-history sync and "Transcribe next N min" fetch subtitles automatically.
+  - **"Copy"** bans saving videos or their sound outside the app, including tools that download videos. Stills copy frames from the video files.
+  - **"Build on it"** bans publishing transcripts or word lists. Exports are personal, and the terms allow "taking notes for your own learning", but a tool built around exports is grey.
+  - **"Use it for artificial intelligence"** bans training AI or building AI products with the content. "Copy with a prompt" pastes a transcript into the user's own AI chat. That isn't training, but it's close.
+  - **Names:** "for Dreaming" plus "Unofficial" shouldn't suggest endorsement. Keep it that way, and never use their logo.
+  - Best path: ask Dreaming for written permission, or for their view, describing exactly what the extension does. Fall back to trimming features.
+- [ ] Take the store screenshots and host PRIVACY.md publicly (see RELEASING.md).
 
 ## Later
 

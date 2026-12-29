@@ -77,9 +77,6 @@ python3 tools/build_locales.py       # regenerate _locales after editing strings
 
 See [PRIVACY.md](PRIVACY.md).
 
-## Publishing checklist
+## Releasing
 
-- [ ] Replace the gecko id placeholder (Firefox only).
-- [ ] Take store screenshots (1280×800): the video menu, browse selection mode, the popup, and the transcript page.
-- [ ] Host PRIVACY.md somewhere public and link it in the store listing.
-- [ ] Zip the folder contents, excluding `tests/` and `tools/`: `zip -r ../transcripts.zip manifest.json _locales icons src`
+See [RELEASING.md](RELEASING.md): `python3 tools/release.py patch` builds a tested store zip in `dist/`. The dashboard answers are in [STORE.md](STORE.md).

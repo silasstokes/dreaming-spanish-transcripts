@@ -17,9 +17,9 @@ STRINGS = {
     # --- store / manifest ---
     "extName": ("Extension name", "Transcripts for Dreaming", "Transcripciones para Dreaming", "Transcriptions pour Dreaming"),
     "extDescription": ("Store description (132 chars max)",
-        "Copy, print or export transcripts of Dreaming Spanish and French videos. Unofficial.",
-        "Copia, imprime o exporta las transcripciones de los videos de Dreaming Spanish y French. No oficial.",
-        "Copiez, imprimez ou exportez les transcriptions des vidéos Dreaming Spanish et French. Non officiel."),
+        "Transcripts and new-word lists for Dreaming Spanish and French videos: copy, print or export them, plus a theater mode. Unofficial.",
+        "Transcripciones y palabras nuevas de los videos de Dreaming Spanish y French: cópialas, imprímelas o expórtalas. No oficial.",
+        "Transcriptions et listes de mots nouveaux des vidéos Dreaming Spanish et French : copiez, imprimez ou exportez-les. Non officiel."),
     "actionTitle": ("Toolbar button tooltip", "Transcripts for Dreaming", "Transcripciones para Dreaming", "Transcriptions pour Dreaming"),
 
     # --- watch page menu ---
