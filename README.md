@@ -7,10 +7,14 @@ It is not made by or affiliated with Dreaming.
 ## What it adds
 
 - **Video page:** a **Transcript** button next to the video actions, with the menu items Copy transcript, Open transcript, and Export transcript ▸ PDF / Web page / Plain text / Markdown.
-- **Browse page, "Transcribe next [slider] min":** a slider from 15 minutes to 4 hours in 15-minute steps. It takes the next unwatched videos in the list exactly as you've filtered and sorted it on Dreaming, outlines them on the page, and offers Copy, Open or Export.
+- **Browse page, "Transcribe next [1 hr]":** type any length of time (`45`, `15m`, `1.5h`, `1hr 30min`, `1:30`, also Spanish and French units, up to 12 hours). The last value is remembered. It takes the next unwatched videos in the list exactly as you've filtered and sorted it on Dreaming, outlines them on the page, and offers Copy, Open or Export.
 - **Browse page, "Transcribe multiple videos":** a selection mode like the iOS Photos one. Tap cards to select them, then use the bar at the bottom to Copy, Open or Export. Press Esc or ✕ to leave.
 - **Theater mode (optional):** the left menu shrinks to its icons, the video fills the width of the page, and the playlist moves below it. Switch it on with the **Theater mode** button next to the video or in the popup; both stay in sync.
 - **New and rare words:** transcripts list the words you've never heard in a video you've watched (new) and words heard in fewer than N watched videos (rare). Each comes with the sentence and a link to the exact moment, and is underlined in the text. The watch menu shows "14 new · 9 rare". Word forms are not merged: *hablo* and *hablaba* are separate words. Build the word history once from the popup.
+  - **Under the video:** a "New and rare words" panel. Click a word to jump to where it's said; collapsing it is remembered.
+  - **On browse cards:** a small words button opens that video's new and rare words without leaving the page.
+  - **Copy vocab** (in the Transcript menu and the panels): copies `New`, the words, a blank line, `Rare`, the words.
+  - **"Vocab for next [1 hr]"**, with its own remembered length, on the browse page: the words to know for your upcoming videos, merged and sorted by how many of the videos use them. Copy them, or download a CSV (word, type, counts, sentence, video, timestamp link) for Anki or a spreadsheet.
 - **Copy with a prompt (optional):** adds "Copy transcript with prompt" next to every Copy. It copies a prompt, a `---` divider and the transcript, ready to paste into ChatGPT, Claude or another AI chat. Built-in prompts: Quiz me, Talk with me about it, Key vocabulary and Simple summary, in the interface language with the video's language filled in. You can also write your own in the popup.
 - **Video stills (optional):** a frame from the video above a paragraph every 15 seconds, 30 seconds, 1 minute or 2 minutes. Stills appear in PDF, Web page and Open. Turn them on in the popup.
 - **Toolbar popup:** settings (theater mode, copy with a prompt, stills), a shortcut to the Browse page, and the export history, which you can download as CSV.

@@ -200,7 +200,7 @@
 
   // ---------- history ----------
 
-  const formatLabel = (f) => t({ prompt: 'historyCopiedPrompt', copy: 'historyCopied', open: 'historyOpened', pdf: 'formatPdf', html: 'formatHtml', txt: 'formatTxt', md: 'formatMd' }[f] || f);
+  const formatLabel = (f) => t({ vocab: 'historyVocab', vocabtxt: 'historyVocab', vocabcsv: 'historyVocabCsv', prompt: 'historyCopiedPrompt', copy: 'historyCopied', open: 'historyOpened', pdf: 'formatPdf', html: 'formatHtml', txt: 'formatTxt', md: 'formatMd' }[f] || f);
   const whenLabel = (iso) => DST.fmtDate(iso, { dateStyle: 'medium', timeStyle: 'short' });
 
   async function renderFooter() {

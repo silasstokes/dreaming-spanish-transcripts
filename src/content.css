@@ -61,13 +61,37 @@ html.dst-theater .ds-video-section__embed { width: 100%; max-width: calc((100vh 
 }
 .dst-hint { font-size: 14px; color: var(--dst-muted); }
 
-/* "Transcribe next [slider] min" */
-.dst-next { display: inline-flex; align-items: center; gap: 10px; }
-.dst-next[hidden] { display: none; }
-.dst-next-slider { width: 140px; accent-color: var(--dst-accent); cursor: pointer; }
-.dst-next-slider:disabled { opacity: 0.5; cursor: default; }
-.dst-next-btn { font-variant-numeric: tabular-nums; }
-.dst-btn:disabled { opacity: 0.6; cursor: progress; }
+/* "Transcribe next [1 hr]" and "Vocab for next [1 hr]": a pill with a text field inside */
+.dst-dur {
+  --dst-accent: light-dark(#c2410c, #fb923c);
+  --dst-accent-fg: light-dark(#ffffff, #1c1006);
+  --dst-surface: light-dark(#ffffff, #23232a);
+  --dst-tint: light-dark(#fff7ed, #3a2516);
+  --dst-muted: light-dark(#5f5f66, #a1a1aa);
+  display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box;
+  border: 1px solid var(--dst-accent); border-radius: 999px; background: var(--dst-surface); color: var(--dst-accent);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap;
+}
+.dst-dur[hidden] { display: none; }
+.dst-dur button {
+  display: inline-flex; align-items: center; gap: 8px; align-self: stretch;
+  border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0 6px;
+}
+.dst-dur .dst-dur-act { padding-left: 16px; border-radius: 999px 0 0 999px; }
+.dst-dur .dst-dur-more { padding-right: 14px; border-radius: 0 999px 999px 0; }
+.dst-dur button:hover:not(:disabled) { background: var(--dst-tint); }
+.dst-dur button:disabled, .dst-dur input:disabled { opacity: 0.5; cursor: default; }
+.dst-dur-input {
+  width: 8ch; max-width: 16ch; height: 28px; margin: 0 2px; padding: 0 6px; box-sizing: border-box;
+  border: 1px solid light-dark(#e3e1dc, #3a3a42); border-radius: 6px;
+  background: light-dark(#ffffff, #18181b); color: light-dark(#1d1d1f, #ececec);
+  font: inherit; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums;
+}
+.dst-dur-input:focus { outline: 2px solid var(--dst-accent); outline-offset: 0; border-color: transparent; }
+.dst-dur-input[aria-invalid] { border-color: light-dark(#b42318, #f97066); color: light-dark(#b42318, #f97066); }
+.dst-dur-running { background: var(--dst-accent); color: var(--dst-accent-fg); }
+.dst-dur-running .dst-dur-act { padding-right: 16px; border-radius: 999px; }
+.dst-dur-running > :not(.dst-dur-act) { display: none; }
 .dst-next-pick .ds-video-thumbnail { outline: 3px solid light-dark(#c2410c, #fb923c); outline-offset: 2px; border-radius: 12px; }
 
 /* ---------- selection mode on video cards ---------- */
@@ -86,6 +110,66 @@ html.dst-theater .ds-video-section__embed { width: 100%; max-width: calc((100vh 
 .dst-check .dst-icon { width: 16px; height: 16px; }
 .dst-selected .dst-check { background: var(--dst-accent); border-color: #ffffff; color: #ffffff; }
 .dst-selected .ds-video-thumbnail { outline: 3px solid light-dark(#c2410c, #fb923c); outline-offset: 2px; border-radius: 12px; }
+
+/* ---------- new and rare words ---------- */
+
+.dst-vocab-panel,
+.dst-card-words {
+  --dst-accent: light-dark(#c2410c, #fb923c);
+  --dst-accent-fg: light-dark(#ffffff, #1c1006);
+  --dst-surface: light-dark(#ffffff, #1a1a1b);
+  --dst-fg: light-dark(#1d1d1f, #ececec);
+  --dst-muted: light-dark(#5f5f66, #a1a1aa);
+  --dst-border: light-dark(#e3e1dc, #3a3a42);
+  --dst-hover: light-dark(#f4f2ee, #2e2e36);
+  --dst-tint: light-dark(#fff7ed, #3a2516);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* the panel under the video, styled like the site's cards */
+.dst-vocab-panel { background: var(--dst-surface); color: var(--dst-fg); border-radius: 5px; }
+.dst-vocab-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 20px;
+  border: 0; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; text-align: start;
+}
+.dst-vocab-toggle .dst-icon:last-child { margin-left: auto; transition: transform 0.15s; }
+.dst-vocab-toggle[aria-expanded="true"] .dst-icon:last-child { transform: rotate(180deg); }
+.dst-vocab-title { font-weight: 600; }
+.dst-vocab-summary { color: var(--dst-muted); font-size: 14px; }
+.dst-vocab-panel .dst-vocab-body { padding: 0 20px 18px; }
+.dst-vocab-body { display: flex; flex-direction: column; gap: 14px; }
+.dst-vocab-body[hidden] { display: none; }
+.dst-vocab-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dst-muted); margin-bottom: 8px; }
+.dst-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dst-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--dst-border); background: none; color: var(--dst-fg); font: inherit; font-size: 14px;
+}
+button.dst-chip { cursor: pointer; }
+button.dst-chip:hover { background: var(--dst-tint); border-color: var(--dst-accent); }
+.dst-chip-new { border-color: var(--dst-accent); }
+.dst-chip-rare { border-style: dashed; }
+.dst-chip-count { font-size: 11px; color: var(--dst-muted); font-variant-numeric: tabular-nums; }
+.dst-vocab-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--dst-muted); }
+.dst-vocab-empty { font-size: 14px; color: var(--dst-muted); }
+.dst-btn-small { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.dst-menu-wide { width: 380px; max-height: min(70vh, 560px); overflow-y: auto; }
+.dst-menu-wide .dst-vocab-body { padding: 0 12px 12px; }
+
+/* the small words button on browse cards: drawn like the site's own card icons
+   (14px glyph in the text color, no border, transparent 24px-tall button) */
+.dst-card-words {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 24px; padding: 0 5px; border: 0; border-radius: 5px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.dst-card-words:hover { background: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.1)); }
+.dst-card-words[aria-expanded="true"] { color: var(--dst-accent); }
+.dst-card-words:focus-visible { outline: 2px solid var(--dst-accent); outline-offset: 1px; }
+.dst-card-words .dst-icon { width: 14px; height: 14px; }
+.dst-card-words .dst-icon svg { stroke-width: 2.4; }
+.ds-video-options:has(> .dst-card-words) { display: flex; align-items: center; }
 
 /* ---------- menu ---------- */
 

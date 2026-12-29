@@ -53,8 +53,14 @@ const DSTApi = (() => {
     return catalogs[lang];
   }
 
-  async function watched(lang) {
-    return (await get(`/api/watchedVideo?language=${encodeURIComponent(lang)}`, { auth: true })).watchedVideos || [];
+  // The user's watch history. Kept for a minute so opening several word panels doesn't refetch it.
+  const watchedCache = {};
+  async function watched(lang, { fresh = false } = {}) {
+    const hit = watchedCache[lang];
+    if (!fresh && hit && Date.now() - hit.at < 60000) return hit.list;
+    const list = (await get(`/api/watchedVideo?language=${encodeURIComponent(lang)}`, { auth: true })).watchedVideos || [];
+    watchedCache[lang] = { at: Date.now(), list };
+    return list;
   }
 
   // One video with its subtitles. Calls are queued: one at a time, SPACING_MS apart.

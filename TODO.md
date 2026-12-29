@@ -17,7 +17,7 @@
 - [ ] **Rare words by general frequency** (optional, separate from the above): rank by a Spanish word-frequency list instead of personal history. Needs a list we're allowed to ship.
 - [ ] **Check vocab against a list:** let the user provide their own vocab list and show which of this video's words are on it and which are not.
 
-- [ ] **Vocab list for upcoming videos ("pre-study"):** export the new words you'll meet in your next X hours or X videos, using the browse page's "Transcribe next N min" picker with longer ranges such as a week. Example: "I'm watching 10 hours this week" → a vocab list to review before watching, so those words are familiar when they come up.
+- [x] **Vocab list for upcoming videos ("pre-study"):** built Dec 29, 2026 as "Vocab for next N min" on the browse page (copy or CSV). export the new words you'll meet in your next X hours or X videos, using the browse page's "Transcribe next N min" picker with longer ranges such as a week. Example: "I'm watching 10 hours this week" → a vocab list to review before watching, so those words are familiar when they come up.
   - Ideas: rank words by how often they appear in the upcoming videos and show an example sentence with a timestamp link. Leave out words seen in videos already watched (shares logic with "New words in this video"). Export as CSV or Anki for flashcards.
   - What the research suggests: keep the list short and high-value, meaning words that recur in the upcoming videos and that the learner probably doesn't know. Pair each word with its meaning. The benefit is learning the words; it doesn't clearly help comprehension (see the chat notes from Dec 28, 2026).
 

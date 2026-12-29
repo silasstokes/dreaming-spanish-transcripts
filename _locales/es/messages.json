@@ -95,13 +95,25 @@
     "message": "Atrás",
     "description": "Back button label"
   },
-  "nextSliderLabel": {
-    "message": "Minutos para transcribir",
-    "description": "Slider, read by screen readers"
-  },
   "nextButton": {
     "message": "Transcribir los próximos $1",
     "description": "$1 = a length like \"60 min\""
+  },
+  "durHours": {
+    "message": "$1 h",
+    "description": "$1 = number of hours"
+  },
+  "durationLabel": {
+    "message": "Duración",
+    "description": "Text field, read by screen readers"
+  },
+  "durationHint": {
+    "message": "Escribe una duración como 45 min, 1 h, 1,5 h o 1 h 30 min",
+    "description": "Tooltip on the text field"
+  },
+  "errDuration": {
+    "message": "Escribe una duración, como 45 min, 1 h o 1 h 30 min (hasta 12 horas).",
+    "description": "Error"
   },
   "nextMenuTitle": {
     "message": "Tus próximos $1 de esta lista",
@@ -420,7 +432,7 @@
     "description": "Button"
   },
   "wordsShow": {
-    "message": "Mostrar palabras nuevas y poco oídas en las transcripciones",
+    "message": "Mostrar palabras nuevas y poco oídas en Dreaming y en las transcripciones",
     "description": "Switch"
   },
   "wordsRareSetting": {
@@ -466,6 +478,58 @@
   "wordsNone": {
     "message": "Ninguna palabra nueva ni poco oída: ya has oído todas las palabras de este video.",
     "description": "No new or rare words"
+  },
+  "vocabButton": {
+    "message": "Vocabulario de los próximos $1",
+    "description": "Browse button; $1 = a length like \"60 min\""
+  },
+  "vocabMenuTitle": {
+    "message": "Palabras para tus próximos $1",
+    "description": "Menu heading; $1 = a length like \"60 min\""
+  },
+  "copyVocab": {
+    "message": "Copiar vocabulario",
+    "description": "Menu item / button"
+  },
+  "downloadVocabCsv": {
+    "message": "Descargar lista de palabras",
+    "description": "Menu item"
+  },
+  "vocabCopyNew": {
+    "message": "Nuevas",
+    "description": "Heading of the copied list and of the word chips"
+  },
+  "vocabCopyRare": {
+    "message": "Poco oídas",
+    "description": "Heading of the copied list and of the word chips"
+  },
+  "vocabPanelTitle": {
+    "message": "Palabras nuevas y poco oídas",
+    "description": "Panel under the video, card button label"
+  },
+  "vocabPanelHint": {
+    "message": "Haz clic en una palabra para ir a donde se dice.",
+    "description": "Under the word chips"
+  },
+  "vocabNeedsHistory": {
+    "message": "Primero crea tu historial de palabras: abre la ventana de la extensión y pulsa “Crear mi historial de palabras”.",
+    "description": "No word history yet"
+  },
+  "toastCopiedVocab": {
+    "message": "Se copiaron $1 palabras de vocabulario",
+    "description": "$1 = number of words"
+  },
+  "errCopyVocab": {
+    "message": "No se pudo copiar; la lista de palabras se descargó como archivo de texto.",
+    "description": "Error"
+  },
+  "historyVocab": {
+    "message": "Vocabulario copiado",
+    "description": "Format column"
+  },
+  "historyVocabCsv": {
+    "message": "Lista de palabras (CSV)",
+    "description": "Format column"
   },
   "historyTitle": {
     "message": "Historial de exportaciones",

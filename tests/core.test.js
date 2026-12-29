@@ -232,3 +232,35 @@ test('withPrompt puts the prompt first, then a rule, then the transcript', () =>
   assert.equal(C.withPrompt('  Quiz me.  ', 'Hola.'), 'Quiz me.\n\n---\n\nHola.');
   assert.equal(C.withPrompt('', 'Hola.'), 'Hola.');
 });
+
+test('mergeVocab: one row per word, most-shared words first; vocabText and vocabCsv', () => {
+  const a = { ...vocabVideo, id: 'a', title: 'A', vocab: { newWords: [{ word: 'azafrán', times: 1, start: 40, sentence: 's1' }, { word: 'olla', times: 1, start: 50, sentence: 's2' }], rareWords: [{ word: 'paella', times: 2, start: 3, sentence: 's3', heard: 1 }] } };
+  const b = { ...vocabVideo, id: 'b', title: 'B', youtubeId: null, url: 'https://x/b', vocab: { newWords: [{ word: 'olla', times: 3, start: 7, sentence: 's4' }], rareWords: [] } };
+  const m = C.mergeVocab([a, b]);
+  assert.deepEqual(m.newWords.map((w) => [w.word, w.videos, w.times]), [['olla', 2, 4], ['azafrán', 1, 1]]);
+  assert.deepEqual(m.rareWords.map((w) => w.word), ['paella']);
+  const t = (k) => ({ vocabCopyNew: 'New', vocabCopyRare: 'Rare' }[k]);
+  assert.equal(C.vocabText(m, t), 'New\nolla\nazafrán\n\nRare\npaella\n');
+  assert.equal(C.vocabText({ newWords: [], rareWords: m.rareWords }, t), 'Rare\npaella\n');
+  const csv = C.vocabCsv({ videos: [a, b] }, m).split('\n');
+  assert.equal(csv[0], 'word,type,heard_in_watched_videos,videos_with_word,times_said,sentence,video,link');
+  assert.equal(csv[1], 'olla,new,0,2,4,s2,A,https://www.youtube.com/watch?v=yt&t=49s');
+  assert.equal(C.vocabSize(m), 3);
+});
+
+test('parseDuration reads typed lengths of time', () => {
+  const cases = {
+    '15min': 15, '15 min': 15, '15m': 15, '45': 45, '1hr': 60, '1 hr': 60, '1h': 60, '1.5h': 90, '1,5 h': 90,
+    '1hr 30min': 90, '1h30': 90, '1h 30m': 90, '1:30': 90, '1 hour and 30 minutes': 90, '2 hours': 120,
+    '1 hora y 15 minutos': 75, '2 heures': 120, '90 Minutes': 90, ' 30 mins ': 30, '100h': C.MAX_MINUTES,
+  };
+  for (const [text, minutes] of Object.entries(cases)) assert.equal(C.parseDuration(text), minutes, text);
+  for (const bad of ['', 'abc', '0', '1 week', '1h banana', '15 sec', '-5']) assert.equal(C.parseDuration(bad), null, bad);
+});
+
+test('formatDuration', () => {
+  const t = (k, n) => ({ durHours: `${n} hr`, docMinutes: `${n} min` }[k]);
+  assert.equal(C.formatDuration(60, t), '1 hr');
+  assert.equal(C.formatDuration(90, t), '1 hr 30 min');
+  assert.equal(C.formatDuration(45, t), '45 min');
+});

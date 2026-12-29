@@ -18,10 +18,11 @@ const DSTWords = (() => {
   const me = Math.random().toString(36).slice(2);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // New/rare lists on every video of `doc` (in place), when the setting is on and a history exists.
-  async function annotate(doc) {
+  // New/rare lists on every video of `doc` (in place), when a history exists and either the
+  // setting is on or `force` (the vocab features themselves) asks for it.
+  async function annotate(doc, { force = false } = {}) {
     const settings = await DST.getSettings();
-    const history = settings.vocab ? await DST.getWordHistory(doc.lang) : null;
+    const history = settings.vocab || force ? await DST.getWordHistory(doc.lang) : null;
     for (const v of doc.videos) {
       v.vocab = history?.ids?.length && v.paragraphs.length ? DSTCore.analyzeVideo(v, history, settings.rareBelow) : null;
     }
@@ -73,7 +74,7 @@ const DSTWords = (() => {
 
     let watchedList;
     try {
-      watchedList = await DSTApi.watched(lang);
+      watchedList = await DSTApi.watched(lang, { fresh: true });
     } catch (e) {
       return fail(lang, e);
     }

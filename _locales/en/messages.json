@@ -95,13 +95,25 @@
     "message": "Back",
     "description": "Back button label"
   },
-  "nextSliderLabel": {
-    "message": "Minutes to transcribe",
-    "description": "Slider, read by screen readers"
-  },
   "nextButton": {
     "message": "Transcribe next $1",
     "description": "$1 = a length like \"60 min\""
+  },
+  "durHours": {
+    "message": "$1 hr",
+    "description": "$1 = number of hours"
+  },
+  "durationLabel": {
+    "message": "Length of time",
+    "description": "Text field, read by screen readers"
+  },
+  "durationHint": {
+    "message": "Type a length like 45 min, 1 hr, 1.5h or 1h 30m",
+    "description": "Tooltip on the text field"
+  },
+  "errDuration": {
+    "message": "Type a length of time, like 45 min, 1 hr or 1h 30m (up to 12 hours).",
+    "description": "Error"
   },
   "nextMenuTitle": {
     "message": "Your next $1 in this list",
@@ -420,7 +432,7 @@
     "description": "Button"
   },
   "wordsShow": {
-    "message": "Show new and rare words in transcripts",
+    "message": "Show new and rare words on Dreaming and in transcripts",
     "description": "Switch"
   },
   "wordsRareSetting": {
@@ -466,6 +478,58 @@
   "wordsNone": {
     "message": "No new or rare words: you've heard every word of this video before.",
     "description": "No new or rare words"
+  },
+  "vocabButton": {
+    "message": "Vocab for next $1",
+    "description": "Browse button; $1 = a length like \"60 min\""
+  },
+  "vocabMenuTitle": {
+    "message": "Words to know for your next $1",
+    "description": "Menu heading; $1 = a length like \"60 min\""
+  },
+  "copyVocab": {
+    "message": "Copy vocab",
+    "description": "Menu item / button"
+  },
+  "downloadVocabCsv": {
+    "message": "Download word list",
+    "description": "Menu item"
+  },
+  "vocabCopyNew": {
+    "message": "New",
+    "description": "Heading of the copied list and of the word chips"
+  },
+  "vocabCopyRare": {
+    "message": "Rare",
+    "description": "Heading of the copied list and of the word chips"
+  },
+  "vocabPanelTitle": {
+    "message": "New and rare words",
+    "description": "Panel under the video, card button label"
+  },
+  "vocabPanelHint": {
+    "message": "Click a word to jump to where it's said.",
+    "description": "Under the word chips"
+  },
+  "vocabNeedsHistory": {
+    "message": "Build your word history first: open the extension's popup and press “Build my word history”.",
+    "description": "No word history yet"
+  },
+  "toastCopiedVocab": {
+    "message": "Copied $1 vocab words",
+    "description": "$1 = number of words"
+  },
+  "errCopyVocab": {
+    "message": "Couldn't copy, so the word list was downloaded as a text file.",
+    "description": "Error"
+  },
+  "historyVocab": {
+    "message": "Vocab copied",
+    "description": "Format column"
+  },
+  "historyVocabCsv": {
+    "message": "Word list (CSV)",
+    "description": "Format column"
   },
   "historyTitle": {
     "message": "Export history",

@@ -48,8 +48,11 @@ STRINGS = {
     "back": ("Back button label", "Back", "Atrás", "Retour"),
 
     # --- browse page "Transcribe next N min" ---
-    "nextSliderLabel": ("Slider, read by screen readers", "Minutes to transcribe", "Minutos para transcribir", "Minutes à transcrire"),
     "nextButton": ("$1 = a length like \"60 min\"", "Transcribe next $1", "Transcribir los próximos $1", "Transcrire les $1 suivantes"),
+    "durHours": ("$1 = number of hours", "$1 hr", "$1 h", "$1 h"),
+    "durationLabel": ("Text field, read by screen readers", "Length of time", "Duración", "Durée"),
+    "durationHint": ("Tooltip on the text field", "Type a length like 45 min, 1 hr, 1.5h or 1h 30m", "Escribe una duración como 45 min, 1 h, 1,5 h o 1 h 30 min", "Saisissez une durée comme 45 min, 1 h, 1,5 h ou 1 h 30"),
+    "errDuration": ("Error", "Type a length of time, like 45 min, 1 hr or 1h 30m (up to 12 hours).", "Escribe una duración, como 45 min, 1 h o 1 h 30 min (hasta 12 horas).", "Saisissez une durée, comme 45 min, 1 h ou 1 h 30 (jusqu'à 12 heures)."),
     "nextMenuTitle": ("Menu heading; $1 = a length like \"60 min\"", "Your next $1 in this list", "Tus próximos $1 de esta lista", "Vos $1 suivantes dans cette liste"),
     "nextFollowsFilters": ("Menu note", "Follows your filters and sort order", "Sigue tus filtros y tu orden", "Selon vos filtres et votre tri"),
     "nextShort": ("Not enough videos; $1 = a length like \"42 min\"", "Only $1 of unwatched videos in this list", "Solo hay $1 de videos sin ver en esta lista", "Seulement $1 de vidéos non regardées dans cette liste"),
@@ -189,7 +192,7 @@ STRINGS = {
     "wordsUpdate": ("Button", "Check for new videos now", "Buscar videos nuevos ahora", "Chercher de nouvelles vidéos"),
     "wordsPause": ("Button", "Pause", "Pausar", "Pause"),
     "wordsResume": ("Button", "Resume", "Reanudar", "Reprendre"),
-    "wordsShow": ("Switch", "Show new and rare words in transcripts", "Mostrar palabras nuevas y poco oídas en las transcripciones", "Afficher les mots nouveaux et rares dans les transcriptions"),
+    "wordsShow": ("Switch", "Show new and rare words on Dreaming and in transcripts", "Mostrar palabras nuevas y poco oídas en Dreaming y en las transcripciones", "Afficher les mots nouveaux et rares sur Dreaming et dans les transcriptions"),
     "wordsRareSetting": ("Label for the choices 2 / 3 / 5 / 10", "Rare means heard in fewer than this many videos", "Poco oída significa oída en menos de estos videos", "Rare signifie entendu dans moins de vidéos que"),
     "wordsDelete": ("Button", "Delete word history", "Borrar historial de palabras", "Supprimer l'historique de mots"),
     "wordsDeleteConfirm": ("Confirm dialog", "Delete the word history for this language? You can build it again later.", "¿Borrar el historial de palabras de este idioma? Puedes volver a crearlo más tarde.", "Supprimer l'historique de mots de cette langue ? Vous pourrez le recréer plus tard."),
@@ -204,6 +207,24 @@ STRINGS = {
         "Comparado con los $1 videos que has visto. Nuevas: nunca oídas en ellos. Poco oídas: oídas en menos de $2.",
         "Comparé aux $1 vidéos que vous avez regardées. Nouveaux : jamais entendus. Rares : entendus dans moins de $2."),
     "wordsNone": ("No new or rare words", "No new or rare words: you've heard every word of this video before.", "Ninguna palabra nueva ni poco oída: ya has oído todas las palabras de este video.", "Aucun mot nouveau ni rare : vous avez déjà entendu tous les mots de cette vidéo."),
+
+    # --- vocab on the page ---
+    "vocabButton": ("Browse button; $1 = a length like \"60 min\"", "Vocab for next $1", "Vocabulario de los próximos $1", "Vocabulaire des $1 suivantes"),
+    "vocabMenuTitle": ("Menu heading; $1 = a length like \"60 min\"", "Words to know for your next $1", "Palabras para tus próximos $1", "Mots à connaître pour vos $1 suivantes"),
+    "copyVocab": ("Menu item / button", "Copy vocab", "Copiar vocabulario", "Copier le vocabulaire"),
+    "downloadVocabCsv": ("Menu item", "Download word list", "Descargar lista de palabras", "Télécharger la liste de mots"),
+    "vocabCopyNew": ("Heading of the copied list and of the word chips", "New", "Nuevas", "Nouveaux"),
+    "vocabCopyRare": ("Heading of the copied list and of the word chips", "Rare", "Poco oídas", "Rares"),
+    "vocabPanelTitle": ("Panel under the video, card button label", "New and rare words", "Palabras nuevas y poco oídas", "Mots nouveaux et rares"),
+    "vocabPanelHint": ("Under the word chips", "Click a word to jump to where it's said.", "Haz clic en una palabra para ir a donde se dice.", "Cliquez sur un mot pour aller à l'endroit où il est dit."),
+    "vocabNeedsHistory": ("No word history yet",
+        "Build your word history first: open the extension's popup and press “Build my word history”.",
+        "Primero crea tu historial de palabras: abre la ventana de la extensión y pulsa “Crear mi historial de palabras”.",
+        "Créez d'abord votre historique de mots : ouvrez la fenêtre de l'extension et cliquez sur « Créer mon historique de mots »."),
+    "toastCopiedVocab": ("$1 = number of words", "Copied $1 vocab words", "Se copiaron $1 palabras de vocabulario", "$1 mots de vocabulaire copiés"),
+    "errCopyVocab": ("Error", "Couldn't copy, so the word list was downloaded as a text file.", "No se pudo copiar; la lista de palabras se descargó como archivo de texto.", "Copie impossible : la liste de mots a été téléchargée en fichier texte."),
+    "historyVocab": ("Format column", "Vocab copied", "Vocabulario copiado", "Vocabulaire copié"),
+    "historyVocabCsv": ("Format column", "Word list (CSV)", "Lista de palabras (CSV)", "Liste de mots (CSV)"),
 
     # --- export history ---
     "historyTitle": ("Heading / link", "Export history", "Historial de exportaciones", "Historique des exports"),

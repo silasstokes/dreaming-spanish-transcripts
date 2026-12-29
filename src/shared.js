@@ -16,7 +16,7 @@ const DST = (() => {
 
   const SETTINGS_DEFAULTS = {
     stills: false, stillGap: 30, nextMinutes: 60, theater: false, vocab: true, rareBelow: 3,
-    promptCopy: false, promptId: 'quiz', customPrompt: '',
+    promptCopy: false, promptId: 'quiz', customPrompt: '', vocabPanelOpen: true, vocabMinutes: 60,
   };
   const STILL_FORMATS = ['open', 'pdf', 'html'];   // formats that can show pictures
 
@@ -119,7 +119,14 @@ const DST = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  // format: 'copy' | 'prompt' | 'open' | 'pdf' | 'html' | 'txt' | 'md'. Records the export in history.
+  // The merged new/rare words of a doc; NO_HISTORY when there is no word history to compare with.
+  function vocabOf(doc) {
+    if (!doc.videos.some((v) => v.vocab)) throw new Error('NO_HISTORY');
+    return DSTCore.mergeVocab(doc.videos);
+  }
+
+  // format: 'copy' | 'prompt' | 'open' | 'pdf' | 'html' | 'txt' | 'md' | 'vocab' | 'vocabtxt' | 'vocabcsv'.
+  // Records the export in history.
   async function exportDoc(doc, format) {
     switch (format) {
       case 'copy':
@@ -131,6 +138,15 @@ const DST = (() => {
       case 'open':
       case 'pdf':
         await openTranscript(doc, { print: format === 'pdf' });
+        break;
+      case 'vocab':
+        await navigator.clipboard.writeText(DSTCore.vocabText(vocabOf(doc), t));
+        break;
+      case 'vocabtxt':   // fallback when the clipboard isn't available
+        download(DSTCore.vocabText(vocabOf(doc), t), 'text/plain', 'vocab-' + DSTCore.fileName(doc, 'txt'));
+        break;
+      case 'vocabcsv':
+        download(DSTCore.vocabCsv(doc, vocabOf(doc)), 'text/csv', 'vocab-' + DSTCore.fileName(doc, 'csv'));
         break;
       case 'html':
         download(DSTCore.renderDocument(doc, t, fmt), 'text/html', DSTCore.fileName(doc, 'html'));
@@ -154,11 +170,12 @@ const DST = (() => {
     if (code === 'NETWORK') return t('errNetwork');
     if (code === 'NO_MATCHES') return t('errNoMatches');
     if (code === 'COPY_FAILED') return t('errCopyFailed');
+    if (code === 'NO_HISTORY') return t('vocabNeedsHistory');
     return t('errGeneric', code);
   }
 
   return {
     t, tn, fmt, fmtDate, SETTINGS_DEFAULTS, STILL_FORMATS, getSettings, saveSettings, promptText,
-    getWordHistory, saveWordHistory, getWordStatus, setWordStatus, deleteWordHistory, addHistory, getHistory, saveJob, loadJob, openTranscript, download, exportDoc, errorText,
+    getWordHistory, saveWordHistory, getWordStatus, setWordStatus, deleteWordHistory, addHistory, getHistory, saveJob, loadJob, openTranscript, download, exportDoc, vocabOf, errorText,
   };
 })();

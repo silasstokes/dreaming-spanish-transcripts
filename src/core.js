@@ -160,6 +160,91 @@ const DSTCore = (() => {
     return new Map([...vocab.newWords.map((w) => [w.word, 'new']), ...vocab.rareWords.map((w) => [w.word, 'rare'])]);
   }
 
+  // One new/rare list for several videos (or one): a row per word, with how many of the videos
+  // use it and where it first appears. Words used in more videos come first, then by appearance.
+  function mergeVocab(videos) {
+    const rows = new Map();
+    let order = 0;
+    videos.forEach((v, video) => {
+      if (!v.vocab) return;
+      for (const [kind, list] of [['new', v.vocab.newWords], ['rare', v.vocab.rareWords]]) {
+        for (const w of list) {
+          const row = rows.get(w.word);
+          if (row) {
+            row.videos++;
+            row.times += w.times;
+          } else {
+            rows.set(w.word, { ...w, kind, heard: w.heard || 0, videos: 1, video, order: order++ });
+          }
+        }
+      }
+    });
+    const sorted = [...rows.values()].sort((a, b) => b.videos - a.videos || a.order - b.order);
+    return { newWords: sorted.filter((r) => r.kind === 'new'), rareWords: sorted.filter((r) => r.kind === 'rare') };
+  }
+
+  // "New\nword\nword\n\nRare\nword" for pasting into flashcard apps and notes.
+  function vocabText(vocab, t) {
+    const block = (key, list) => (list.length ? [t(key), ...list.map((w) => w.word)].join('\n') : '');
+    return [block('vocabCopyNew', vocab.newWords), block('vocabCopyRare', vocab.rareWords)].filter(Boolean).join('\n\n') + '\n';
+  }
+
+  // A spreadsheet / Anki-friendly list. `type` stays "new"/"rare" in every language.
+  function vocabCsv(doc, vocab) {
+    const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+    const cols = ['word', 'type', 'heard_in_watched_videos', 'videos_with_word', 'times_said', 'sentence', 'video', 'link'];
+    const rows = [...vocab.newWords, ...vocab.rareWords].map((w) => {
+      const v = doc.videos[w.video];
+      const link = v.youtubeId ? youtubeAt(v.youtubeId, w.start) : v.url;
+      return [w.word, w.kind, w.heard, w.videos, w.times, w.sentence, v.title, link].map(cell).join(',');
+    });
+    return [cols.join(','), ...rows].join('\n') + '\n';
+  }
+
+  const vocabSize = (vocab) => vocab.newWords.length + vocab.rareWords.length;
+
+  // ---------- typed lengths of time ("1 hr", "1.5h", "1hr 30min", "45", "1:30") ----------
+
+  const HOUR_UNITS = ['h', 'hr', 'hrs', 'hs', 'hour', 'hours', 'hora', 'horas', 'heure', 'heures'];
+  const MINUTE_UNITS = ['m', 'mn', 'min', 'mins', 'minute', 'minutes', 'minuto', 'minutos'];
+  const MAX_MINUTES = 12 * 60;
+  const PART = /(\d+(?:\.\d+)?)\s*([a-zà-ÿ]*)\.?/g;
+
+  // Minutes, or null if the text isn't a length of time. A bare number means minutes;
+  // "1h30" means 1 h 30 min. English, Spanish and French units; "1,5 h" works too.
+  function parseDuration(text) {
+    const s = String(text ?? '').toLowerCase().replace(/(\d),(\d)/g, '$1.$2').trim();
+    if (!s) return null;
+    let total = 0;
+    const clock = s.match(/^(\d+):([0-5]\d)$/);
+    if (clock) total = Number(clock[1]) * 60 + Number(clock[2]);
+    else if (/^\d+(\.\d+)?$/.test(s)) total = Number(s);
+    else {
+      const parts = [...s.matchAll(PART)];
+      const leftover = s.replace(PART, ' ').replace(/(^|\s)(and|y|et|&)(?=\s|$)/g, ' ').trim();
+      if (!parts.length || leftover) return null;
+      let afterHours = false;
+      for (const [, num, unit] of parts) {
+        if (HOUR_UNITS.includes(unit)) {
+          total += Number(num) * 60;
+          afterHours = true;
+        } else if (MINUTE_UNITS.includes(unit) || (unit === '' && afterHours)) {
+          total += Number(num);
+          afterHours = false;
+        } else return null;
+      }
+    }
+    total = Math.round(total);
+    return total > 0 ? Math.min(total, MAX_MINUTES) : null;
+  }
+
+  // 90 -> "1 hr 30 min" (in the UI language).
+  function formatDuration(minutes, t, fmt = String) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    return [h ? t('durHours', fmt(h)) : '', m || !h ? t('docMinutes', fmt(m)) : ''].filter(Boolean).join(' ');
+  }
+
   // ---------- "the next N minutes" on the browse page ----------
 
   // ids: the browse list's video ids in page order (the site already applied the user's filters
@@ -448,7 +533,8 @@ ${renderBody(doc, t, fmt)}
   return {
     LANGUAGES, LANGUAGE_PATHS, LEVELS, ORIGIN,
     langFromPath, toSeconds, mmss, parseVtt, toParagraphs, timeAt, countWords,
-    pickNext, stillIndexes, isStill, tokens, videoWords, sentenceAround, analyzeVideo, vocabMarks, markWords, watchUrl, youtubeAt, buildVideo, makeDoc, roundMinutes, count,
+    pickNext, stillIndexes, isStill, tokens, videoWords, sentenceAround, analyzeVideo, vocabMarks, markWords,
+    mergeVocab, vocabText, vocabCsv, vocabSize, parseDuration, formatDuration, MAX_MINUTES, watchUrl, youtubeAt, buildVideo, makeDoc, roundMinutes, count,
     PROMPT_PRESETS, withPrompt, esc, toPlainText, toMarkdown, DOC_CSS, renderBody, renderDocument,
     fileName, historyEntry, historyToCsv,
   };
