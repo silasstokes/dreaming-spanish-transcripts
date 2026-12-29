@@ -53,7 +53,8 @@
   - **"Use it for artificial intelligence"** bans training AI or building AI products with the content. "Copy with a prompt" pastes a transcript into the user's own AI chat. That isn't training, but it's close.
   - **Names:** "for Dreaming" plus "Unofficial" shouldn't suggest endorsement. Keep it that way, and never use their logo.
   - Best path: ask Dreaming for written permission, or for their view, describing exactly what the extension does. Fall back to trimming features.
-- [ ] Take the store screenshots and host PRIVACY.md publicly (see RELEASING.md).
+- [x] Host PRIVACY.md publicly (the repo is public).
+- [ ] Take the store screenshots (see RELEASING.md).
 
 ## Later
 

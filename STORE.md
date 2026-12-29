@@ -51,7 +51,7 @@ These are the answers for the developer dashboard. Keep them in step with the ex
     - **Website content:** subtitles.
   - Nothing leaves the browser except those requests. Declaring more than strictly needed is safer than a reviewer finding something undeclared.
   - Tick all three certifications: no sale, no unrelated use, no creditworthiness.
-- **Privacy policy URL:** a public copy of `PRIVACY.md`. See RELEASING.md.
+- **Privacy policy URL:** <https://github.com/silasstokes/dreaming-spanish-transcripts/blob/main/PRIVACY.md>
 
 ## Notes for the reviewer (Distribution → test instructions)
 

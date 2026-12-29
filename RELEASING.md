@@ -46,6 +46,4 @@
 ## First release only
 
 - Fill in the **Store listing** and **Privacy practices** tabs from [STORE.md](STORE.md).
-- Put the privacy policy at a public URL. The GitHub repo is private, so a link to `PRIVACY.md` there won't open for reviewers. Use one of these:
-  - make the repo public, or
-  - paste `PRIVACY.md` into a public GitHub gist.
+- Privacy policy URL: <https://github.com/silasstokes/dreaming-spanish-transcripts/blob/main/PRIVACY.md>. It is public because the repo is public.
