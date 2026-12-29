@@ -2,8 +2,7 @@
 
 ## Every release
 
-1. **Check Dreaming's terms** at <https://www.dreaming.com/termsofuse>. If the "Last updated" date changed since the one noted in [STORE.md](STORE.md#terms-of-use), read it again before shipping.
-2. **Build the package:**
+1. **Build the package:**
    ```sh
    python3 tools/release.py patch     # or minor / major; no argument rebuilds the current version
    ```
@@ -17,15 +16,15 @@
    - prints the commits since the last tag, to use as release notes
 
    It never commits, tags or uploads.
-3. **Try the zip.** Unzip it somewhere, load it in `chrome://extensions` (Load unpacked), reload a Dreaming tab and check:
+2. **Try the zip.** Unzip it somewhere, load it in `chrome://extensions` (Load unpacked), reload a Dreaming tab and check:
    - the transcript menu on a video
    - "Transcribe next" on Browse
    - the popup
-4. **Upload.** Go to the [developer dashboard](https://chrome.google.com/webstore/devconsole), open the item, then **Package → Upload new package**.
+3. **Upload.** Go to the [developer dashboard](https://chrome.google.com/webstore/devconsole), open the item, then **Package → Upload new package**.
    - If features changed, update the description and screenshots from [STORE.md](STORE.md).
    - If permissions changed, update the **Privacy practices** tab.
    - Then **Submit for review**. Reviews usually take a few days.
-5. **Commit and tag:**
+4. **Commit and tag:**
    ```sh
    git commit -am "Release X.Y.Z"
    git tag vX.Y.Z && git push && git push --tags

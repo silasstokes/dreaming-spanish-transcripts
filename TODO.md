@@ -13,7 +13,6 @@
     - Back off on errors or 429.
     - Later: reuse the subtitles the site already loads on the watch page.
   - The data is rebuildable from the server-side watch history, so losing local storage only means a re-sync. A hand-kept known-words list was rejected because it would be lost for good.
-  - Not now: a shared, precomputed word index (zero per-user load, but raises terms-of-service and ownership questions; ask Dreaming first).
 - [ ] **Rare words by general frequency** (optional, separate from the above): rank by a Spanish word-frequency list instead of personal history. Needs a list we're allowed to ship.
 - [ ] **Check vocab against a list:** let the user provide their own vocab list and show which of this video's words are on it and which are not.
 
@@ -46,13 +45,6 @@
 ## Before publishing
 
 - [ ] Replace the placeholder Firefox (gecko) id in `manifest.json`.
-- [ ] **Resolve Dreaming's terms of use before submitting** (<https://www.dreaming.com/termsofuse>, updated Dec 28, 2026). Read on Dec 29. Possible conflicts:
-  - **"Collect it"** bans robots, scrapers or other automated tools that gather videos or subtitles. The word-history sync and "Transcribe next N min" fetch subtitles automatically.
-  - **"Copy"** bans saving videos or their sound outside the app, including tools that download videos. Stills copy frames from the video files.
-  - **"Build on it"** bans publishing transcripts or word lists. Exports are personal, and the terms allow "taking notes for your own learning", but a tool built around exports is grey.
-  - **"Use it for artificial intelligence"** bans training AI or building AI products with the content. "Copy with a prompt" pastes a transcript into the user's own AI chat. That isn't training, but it's close.
-  - **Names:** "for Dreaming" plus "Unofficial" shouldn't suggest endorsement. Keep it that way, and never use their logo.
-  - Best path: ask Dreaming for written permission, or for their view, describing exactly what the extension does. Fall back to trimming features.
 - [x] Host PRIVACY.md publicly (the repo is public).
 - [ ] Take the store screenshots (see RELEASING.md).
 

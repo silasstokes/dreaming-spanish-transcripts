@@ -59,7 +59,3 @@ These are the answers for the developer dashboard. Keep them in step with the ex
 > 1. Open any video → click "Transcript" above the video → "Copy transcript" or "Open transcript".
 > 2. Browse page → "Transcribe next 1 hr" (under the filters) → Open.
 > 3. Toolbar popup → "Build word history" to try the new/rare-words features (it fetches about 1 video every 2 s).
-
-## Terms of use
-
-Read on Dec 29, 2026; the terms were last updated Dec 28, 2026. Source: <https://www.dreaming.com/termsofuse>. Open questions are tracked in TODO.md.
