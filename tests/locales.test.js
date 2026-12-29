@@ -51,7 +51,8 @@ test('every string the code asks for exists, and every string is used', () => {
     ...[...code.matchAll(/__MSG_([A-Za-z_]+)__/g)].map((m) => m[1]),
   ]);
   assert.deepEqual([...asked].filter((k) => !en[k]), [], 'missing strings');
+  const RUNTIME_PREFIXES = ['level_', 'lang_', 'langIn_', 'prompt_', 'promptName_'];
   // Keys built at runtime: 'level_' + level, 'lang_' + code, and key + 'One' for counts of exactly one.
-  const unused = Object.keys(en).filter((k) => !k.startsWith('level_') && !k.startsWith('lang_') && !k.endsWith('One') && !code.includes(`'${k}'`) && !code.includes(`"${k}"`) && !code.includes(`__MSG_${k}__`));
+  const unused = Object.keys(en).filter((k) => !RUNTIME_PREFIXES.some((pre) => k.startsWith(pre)) && !k.endsWith('One') && !code.includes(`'${k}'`) && !code.includes(`"${k}"`) && !code.includes(`__MSG_${k}__`));
   assert.deepEqual(unused, [], 'unused strings');
 });

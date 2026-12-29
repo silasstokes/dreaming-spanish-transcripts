@@ -16,12 +16,21 @@ const DST = (() => {
 
   const SETTINGS_DEFAULTS = {
     stills: false, stillGap: 30, nextMinutes: 60, theater: false, vocab: true, rareBelow: 3,
+    promptCopy: false, promptId: 'quiz', customPrompt: '',
   };
   const STILL_FORMATS = ['open', 'pdf', 'html'];   // formats that can show pictures
 
   async function getSettings() {
     const { settings = {} } = await chrome.storage.local.get('settings');
     return { ...SETTINGS_DEFAULTS, ...settings };
+  }
+
+  // The prompt for "Copy transcript with prompt": a built-in one in the UI language, naming the
+  // video's language, or the user's own text.
+  function promptText(settings, lang) {
+    if (settings.promptId === 'custom') return settings.customPrompt || '';
+    const id = DSTCore.PROMPT_PRESETS.includes(settings.promptId) ? settings.promptId : DSTCore.PROMPT_PRESETS[0];
+    return t('prompt_' + id, t('langIn_' + lang));
   }
 
   async function saveSettings(patch) {
@@ -110,11 +119,14 @@ const DST = (() => {
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
-  // format: 'copy' | 'open' | 'pdf' | 'html' | 'txt' | 'md'. Records the export in history.
+  // format: 'copy' | 'prompt' | 'open' | 'pdf' | 'html' | 'txt' | 'md'. Records the export in history.
   async function exportDoc(doc, format) {
     switch (format) {
       case 'copy':
         await navigator.clipboard.writeText(DSTCore.toPlainText(doc, t, fmt));
+        break;
+      case 'prompt':
+        await navigator.clipboard.writeText(DSTCore.withPrompt(promptText(await getSettings(), doc.lang), DSTCore.toPlainText(doc, t, fmt)));
         break;
       case 'open':
       case 'pdf':
@@ -146,7 +158,7 @@ const DST = (() => {
   }
 
   return {
-    t, tn, fmt, fmtDate, SETTINGS_DEFAULTS, STILL_FORMATS, getSettings, saveSettings,
+    t, tn, fmt, fmtDate, SETTINGS_DEFAULTS, STILL_FORMATS, getSettings, saveSettings, promptText,
     getWordHistory, saveWordHistory, getWordStatus, setWordStatus, deleteWordHistory, addHistory, getHistory, saveJob, loadJob, openTranscript, download, exportDoc, errorText,
   };
 })();

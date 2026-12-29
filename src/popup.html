@@ -50,6 +50,21 @@
     </label>
     <label class="switch-row">
       <span>
+        <span class="switch-label" data-i18n="settingPrompt"></span>
+        <span class="hint" data-i18n="settingPromptHint"></span>
+      </span>
+      <input type="checkbox" role="switch" id="prompt-copy">
+    </label>
+    <div class="prompt-box" id="prompt-box">
+      <label class="field">
+        <span data-i18n="promptLabel"></span>
+        <select id="prompt-id"></select>
+      </label>
+      <textarea id="prompt-text" rows="6" aria-labelledby="prompt-id"></textarea>
+      <p class="hint" data-i18n="promptEditHint"></p>
+    </div>
+    <label class="switch-row">
+      <span>
         <span class="switch-label" data-i18n="settingStills"></span>
         <span class="hint" data-i18n="settingStillsHint"></span>
       </span>

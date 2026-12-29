@@ -414,6 +414,16 @@ ${renderBody(doc, t, fmt)}
 `;
   }
 
+  // ---------- copy with a prompt (to paste into ChatGPT, Claude, …) ----------
+
+  // Built-in prompts; their text is the translated string 'prompt_<id>' with $1 = the video's language.
+  const PROMPT_PRESETS = ['quiz', 'chat', 'vocab', 'summary'];
+
+  function withPrompt(prompt, transcript) {
+    const p = String(prompt || '').trim();
+    return p ? `${p}\n\n---\n\n${transcript}` : transcript;
+  }
+
   // ---------- files and history ----------
 
   function fileName(doc, ext) {
@@ -439,7 +449,7 @@ ${renderBody(doc, t, fmt)}
     LANGUAGES, LANGUAGE_PATHS, LEVELS, ORIGIN,
     langFromPath, toSeconds, mmss, parseVtt, toParagraphs, timeAt, countWords,
     pickNext, stillIndexes, isStill, tokens, videoWords, sentenceAround, analyzeVideo, vocabMarks, markWords, watchUrl, youtubeAt, buildVideo, makeDoc, roundMinutes, count,
-    esc, toPlainText, toMarkdown, DOC_CSS, renderBody, renderDocument,
+    PROMPT_PRESETS, withPrompt, esc, toPlainText, toMarkdown, DOC_CSS, renderBody, renderDocument,
     fileName, historyEntry, historyToCsv,
   };
 })();

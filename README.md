@@ -11,8 +11,9 @@ It is not made by or affiliated with Dreaming.
 - **Browse page, "Transcribe multiple videos":** a selection mode like the iOS Photos one. Tap cards to select them, then use the bar at the bottom to Copy, Open or Export. Press Esc or ✕ to leave.
 - **Theater mode (optional):** the left menu shrinks to its icons, the video fills the width of the page, and the playlist moves below it. Switch it on with the **Theater mode** button next to the video or in the popup; both stay in sync.
 - **New and rare words:** transcripts list the words you've never heard in a video you've watched (new) and words heard in fewer than N watched videos (rare). Each comes with the sentence and a link to the exact moment, and is underlined in the text. The watch menu shows "14 new · 9 rare". Word forms are not merged: *hablo* and *hablaba* are separate words. Build the word history once from the popup.
+- **Copy with a prompt (optional):** adds "Copy transcript with prompt" next to every Copy. It copies a prompt, a `---` divider and the transcript, ready to paste into ChatGPT, Claude or another AI chat. Built-in prompts: Quiz me, Talk with me about it, Key vocabulary and Simple summary, in the interface language with the video's language filled in. You can also write your own in the popup.
 - **Video stills (optional):** a frame from the video above a paragraph every 15 seconds, 30 seconds, 1 minute or 2 minutes. Stills appear in PDF, Web page and Open. Turn them on in the popup.
-- **Toolbar popup:** settings (theater mode, stills), a shortcut to the Browse page, and the export history, which you can download as CSV.
+- **Toolbar popup:** settings (theater mode, copy with a prompt, stills), a shortcut to the Browse page, and the export history, which you can download as CSV.
 - **Transcript tab:** Copy, Export and Save as PDF (the browser's print dialog).
 - **Interface languages:** English, Spanish and French. The extension follows the browser's language.
 

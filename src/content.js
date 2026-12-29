@@ -17,6 +17,7 @@
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>',
     chevron: '<path d="M6 9l6 6 6-6"/>',
     check: '<path d="M20 6L9 17l-5-5"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/>',
     select: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M15 17.5l2 2 4-4"/>',
     close: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
     theater: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9v6"/><path d="M18 9v6"/>',
@@ -72,6 +73,7 @@
 
   function successText(format, doc) {
     if (format === 'copy') return t('toastCopied', fmt(doc.words));
+    if (format === 'prompt') return t('toastCopiedPrompt', fmt(doc.words));
     if (format === 'open' || format === 'pdf') return t('toastOpened');
     return t('toastDownloaded');
   }
@@ -98,7 +100,7 @@
       return true;
     } catch (e) {
       if (e?.message === 'CANCELLED') return false;
-      if (format === 'copy' && doc) {
+      if ((format === 'copy' || format === 'prompt') && doc) {
         toast(t('errCopyFailed'), { error: true });
         await DST.exportDoc(doc, 'open').catch(() => {});
         return true;
@@ -146,6 +148,16 @@
       expands ? icon('chevron') : '',
     ]);
   }
+
+  // "Copy transcript with prompt", only when that setting is on.
+  let promptCopy = false;
+  DST.getSettings().then((s) => { promptCopy = s.promptCopy; });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes.settings) return;
+    promptCopy = !!changes.settings.newValue?.promptCopy;
+    renderActionBar();
+  });
+  const promptItem = (act) => (promptCopy ? menuItem(t('copyWithPrompt'), () => act('prompt'), { iconName: 'chat' }) : '');
 
   // Export ▸ formats, shown inline under the item that toggles them.
   function formatList(onPick) {
@@ -259,6 +271,7 @@
     openMenu(btn, [
       el('div', { class: 'dst-menu-head' }, [el('div', { class: 'dst-menu-title', text: t('menuHeading') }), sub]),
       menuItem(t('copyTranscript'), () => act('copy'), { iconName: 'copy' }),
+      promptItem(act),
       menuItem(t('openTranscript'), () => act('open'), { iconName: 'open' }),
       exportToggle(formats),
       formats,
@@ -407,6 +420,7 @@
       ? [el('button', { class: 'dst-bar-btn', type: 'button', text: t('cancel'), onclick: () => { cancelled = true; } })]
       : [
         el('button', { class: 'dst-bar-btn', type: 'button', disabled: none, onclick: () => runSelection('copy') }, [icon('copy'), el('span', { text: t('actionCopy') })]),
+        promptCopy ? el('button', { class: 'dst-bar-btn', type: 'button', disabled: none, onclick: () => runSelection('prompt') }, [icon('chat'), el('span', { text: t('actionCopyPrompt') })]) : '',
         el('button', { class: 'dst-bar-btn', type: 'button', disabled: none, onclick: () => runSelection('open') }, [icon('open'), el('span', { text: t('actionOpen') })]),
         exportBarButton(none),
         el('button', { class: 'dst-bar-btn dst-bar-close', type: 'button', 'aria-label': t('cancel'), onclick: exitSelect }, [icon('close')]),
@@ -560,6 +574,7 @@
         }),
       ]),
       menuItem(t('copyTranscript'), () => act('copy'), { iconName: 'copy' }),
+      promptItem(act),
       menuItem(t('openTranscript'), () => act('open'), { iconName: 'open' }),
       exportToggle(formats),
       formats,

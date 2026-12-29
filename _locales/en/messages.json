@@ -271,6 +271,82 @@
     "message": "Last export: $1",
     "description": "$1 = date and time"
   },
+  "settingPrompt": {
+    "message": "Copy with a prompt",
+    "description": "Switch"
+  },
+  "settingPromptHint": {
+    "message": "Adds “Copy transcript with prompt” to the menus. Paste it into ChatGPT, Claude or another AI chat to talk about the video or get quizzed.",
+    "description": "Under the switch"
+  },
+  "promptLabel": {
+    "message": "Prompt",
+    "description": "Label of the prompt picker"
+  },
+  "promptEditHint": {
+    "message": "Edit the text to write your own (saved as Custom). The transcript is pasted after it.",
+    "description": "Under the prompt text"
+  },
+  "promptName_quiz": {
+    "message": "Quiz me",
+    "description": "Prompt preset"
+  },
+  "promptName_chat": {
+    "message": "Talk with me about it",
+    "description": "Prompt preset"
+  },
+  "promptName_vocab": {
+    "message": "Key vocabulary",
+    "description": "Prompt preset"
+  },
+  "promptName_summary": {
+    "message": "Simple summary",
+    "description": "Prompt preset"
+  },
+  "promptName_custom": {
+    "message": "Custom",
+    "description": "Prompt preset"
+  },
+  "langIn_es": {
+    "message": "Spanish",
+    "description": "Language name inside a sentence"
+  },
+  "langIn_fr": {
+    "message": "French",
+    "description": "Language name inside a sentence"
+  },
+  "prompt_quiz": {
+    "message": "Here is the transcript of a $1 video I watched to practice my $1. Quiz me on it: ask me one question at a time in $1, wait for my answer, then tell me if I was right and gently correct my $1. Keep the questions at the level of the video.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_chat": {
+    "message": "Here is the transcript of a $1 video I watched. Let's have a conversation in $1 about its topic. Ask me about my own opinions and experiences, one question at a time, and keep your $1 at the level of the video. If I make a mistake, repeat my sentence back correctly before you reply.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_vocab": {
+    "message": "Here is the transcript of a $1 video I watched. Pick the 15 words or phrases from it that are most useful for a learner. For each one, give the meaning in English, the sentence from the video, and one new example sentence.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_summary": {
+    "message": "Here is the transcript of a $1 video I watched. Summarize it in simple $1 in 5 short sentences, then ask me 3 questions to check that I understood.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "copyWithPrompt": {
+    "message": "Copy transcript with prompt",
+    "description": "Menu item"
+  },
+  "actionCopyPrompt": {
+    "message": "Copy with prompt",
+    "description": "Button"
+  },
+  "toastCopiedPrompt": {
+    "message": "Copied $1 words with your prompt",
+    "description": "$1 = word count"
+  },
+  "historyCopiedPrompt": {
+    "message": "Copied with prompt",
+    "description": "Format column"
+  },
   "lang_es": {
     "message": "Spanish",
     "description": "Language name"

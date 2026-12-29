@@ -159,6 +159,40 @@
     settings = await DST.saveSettings({ theater: $('theater').checked });
   });
 
+  // ---------- copy with a prompt ----------
+
+  function renderPrompt() {
+    $('prompt-copy').checked = settings.promptCopy;
+    $('prompt-box').hidden = !settings.promptCopy;
+    const ids = [...DSTCore.PROMPT_PRESETS, 'custom'];
+    $('prompt-id').replaceChildren(...ids.map((id) => {
+      const o = document.createElement('option');
+      o.value = id;
+      o.textContent = t('promptName_' + id);
+      o.selected = id === settings.promptId;
+      return o;
+    }));
+    if (document.activeElement !== $('prompt-text')) $('prompt-text').value = DST.promptText(settings, lang);
+  }
+
+  $('prompt-copy').addEventListener('change', async () => {
+    settings = await DST.saveSettings({ promptCopy: $('prompt-copy').checked });
+    renderPrompt();
+  });
+  $('prompt-id').addEventListener('change', async () => {
+    settings = await DST.saveSettings({ promptId: $('prompt-id').value });
+    renderPrompt();
+  });
+  // Editing a built-in prompt turns it into your own ("Custom").
+  let typing;
+  $('prompt-text').addEventListener('input', () => {
+    clearTimeout(typing);
+    typing = setTimeout(async () => {
+      settings = await DST.saveSettings({ promptId: 'custom', customPrompt: $('prompt-text').value });
+      $('prompt-id').value = 'custom';
+    }, 300);
+  });
+
   $('stills').addEventListener('change', async () => {
     settings = await DST.saveSettings({ stills: $('stills').checked });
     renderSettings();
@@ -166,7 +200,7 @@
 
   // ---------- history ----------
 
-  const formatLabel = (f) => t({ copy: 'historyCopied', open: 'historyOpened', pdf: 'formatPdf', html: 'formatHtml', txt: 'formatTxt', md: 'formatMd' }[f] || f);
+  const formatLabel = (f) => t({ prompt: 'historyCopiedPrompt', copy: 'historyCopied', open: 'historyOpened', pdf: 'formatPdf', html: 'formatHtml', txt: 'formatTxt', md: 'formatMd' }[f] || f);
   const whenLabel = (iso) => DST.fmtDate(iso, { dateStyle: 'medium', timeStyle: 'short' });
 
   async function renderFooter() {
@@ -216,6 +250,7 @@
   });
 
   renderSettings();
+  renderPrompt();
   renderWords();
   renderFooter();
   show('main');

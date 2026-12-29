@@ -227,3 +227,8 @@ test('vocab appears in HTML (lists + highlights), text and Markdown', () => {
 test('markWords escapes everything and only wraps whole words', () => {
   assert.equal(C.markWords('<b>paella</b> paellas', new Map([['paella', 'new']])), '&lt;b&gt;<mark class="dst-w-new">paella</mark>&lt;/b&gt; paellas');
 });
+
+test('withPrompt puts the prompt first, then a rule, then the transcript', () => {
+  assert.equal(C.withPrompt('  Quiz me.  ', 'Hola.'), 'Quiz me.\n\n---\n\nHola.');
+  assert.equal(C.withPrompt('', 'Hola.'), 'Hola.');
+});

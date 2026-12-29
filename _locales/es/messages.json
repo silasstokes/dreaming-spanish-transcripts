@@ -271,6 +271,82 @@
     "message": "Última exportación: $1",
     "description": "$1 = date and time"
   },
+  "settingPrompt": {
+    "message": "Copiar con una instrucción",
+    "description": "Switch"
+  },
+  "settingPromptHint": {
+    "message": "Añade “Copiar transcripción con instrucción” a los menús. Pégala en ChatGPT, Claude u otro chat de IA para conversar sobre el video o hacer un examen.",
+    "description": "Under the switch"
+  },
+  "promptLabel": {
+    "message": "Instrucción",
+    "description": "Label of the prompt picker"
+  },
+  "promptEditHint": {
+    "message": "Edita el texto para escribir la tuya (se guarda como Personalizada). La transcripción va después.",
+    "description": "Under the prompt text"
+  },
+  "promptName_quiz": {
+    "message": "Hazme un examen",
+    "description": "Prompt preset"
+  },
+  "promptName_chat": {
+    "message": "Conversa conmigo sobre el tema",
+    "description": "Prompt preset"
+  },
+  "promptName_vocab": {
+    "message": "Vocabulario clave",
+    "description": "Prompt preset"
+  },
+  "promptName_summary": {
+    "message": "Resumen sencillo",
+    "description": "Prompt preset"
+  },
+  "promptName_custom": {
+    "message": "Personalizada",
+    "description": "Prompt preset"
+  },
+  "langIn_es": {
+    "message": "español",
+    "description": "Language name inside a sentence"
+  },
+  "langIn_fr": {
+    "message": "francés",
+    "description": "Language name inside a sentence"
+  },
+  "prompt_quiz": {
+    "message": "Esta es la transcripción de un video en $1 que vi para practicar mi $1. Hazme un examen: hazme una pregunta a la vez en $1, espera mi respuesta y luego dime si acerté y corrige mi $1 con amabilidad. Mantén las preguntas al nivel del video.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_chat": {
+    "message": "Esta es la transcripción de un video en $1 que vi. Conversemos en $1 sobre su tema. Pregúntame por mis opiniones y experiencias, una pregunta a la vez, y usa un $1 al nivel del video. Si me equivoco, repite mi frase corregida antes de responder.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_vocab": {
+    "message": "Esta es la transcripción de un video en $1 que vi. Elige las 15 palabras o expresiones más útiles para un estudiante. Para cada una, da el significado en español, la frase del video y un ejemplo nuevo.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "prompt_summary": {
+    "message": "Esta es la transcripción de un video en $1 que vi. Resúmelo en un $1 sencillo en 5 frases cortas y luego hazme 3 preguntas para comprobar que lo entendí.",
+    "description": "Built-in prompt; $1 = the video's language inside a sentence"
+  },
+  "copyWithPrompt": {
+    "message": "Copiar transcripción con instrucción",
+    "description": "Menu item"
+  },
+  "actionCopyPrompt": {
+    "message": "Copiar con instrucción",
+    "description": "Button"
+  },
+  "toastCopiedPrompt": {
+    "message": "Se copiaron $1 palabras con tu instrucción",
+    "description": "$1 = word count"
+  },
+  "historyCopiedPrompt": {
+    "message": "Copiado con instrucción",
+    "description": "Format column"
+  },
   "lang_es": {
     "message": "Español",
     "description": "Language name"

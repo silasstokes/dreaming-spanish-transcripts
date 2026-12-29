@@ -29,14 +29,17 @@
   $('doc').innerHTML = DSTCore.renderBody(doc, t, fmt);
   $('summary').textContent = doc.title;
 
-  $('copy').addEventListener('click', async () => {
+  const copyAs = (format, doneKey) => async () => {
     try {
-      await DST.exportDoc(doc, 'copy');
-      notice(t('toastCopied', fmt(doc.words)));
+      await DST.exportDoc(doc, format);
+      notice(t(doneKey, fmt(doc.words)));
     } catch {
       notice(t('errCopyFailedPage'));
     }
-  });
+  };
+  $('copy').addEventListener('click', copyAs('copy', 'toastCopied'));
+  $('copy-prompt').addEventListener('click', copyAs('prompt', 'toastCopiedPrompt'));
+  $('copy-prompt').hidden = !(await DST.getSettings()).promptCopy;
 
   const menu = $('export-menu');
   const setMenu = (open) => {
