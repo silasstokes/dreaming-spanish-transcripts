@@ -1,0 +1,160 @@
+/* Everything the extension adds to app.dreaming.com. All classes start with "dst-".
+   Colors follow the site's light/dark mode via light-dark() and the page's color-scheme. */
+
+.dst-btn,
+.dst-menu,
+.dst-action-bar,
+.dst-toast,
+.dst-browse-bar {
+  --dst-accent: light-dark(#c2410c, #fb923c);
+  --dst-accent-fg: light-dark(#ffffff, #1c1006);
+  --dst-surface: light-dark(#ffffff, #23232a);
+  --dst-fg: light-dark(#1d1d1f, #ececec);
+  --dst-muted: light-dark(#5f5f66, #a1a1aa);
+  --dst-border: light-dark(#e3e1dc, #3a3a42);
+  --dst-hover: light-dark(#f4f2ee, #2e2e36);
+  --dst-tint: light-dark(#fff7ed, #3a2516);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.dst-icon { display: inline-flex; width: 16px; height: 16px; flex: none; }
+.dst-icon svg { width: 100%; height: 100%; }
+
+/* ---------- buttons on the page ---------- */
+
+.dst-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--dst-accent); background: var(--dst-surface); color: var(--dst-accent);
+  font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.dst-btn:hover { background: var(--dst-tint); }
+.dst-btn:focus-visible, .dst-menu-item:focus-visible, .dst-bar-btn:focus-visible {
+  outline: 2px solid var(--dst-accent); outline-offset: 2px;
+}
+.dst-btn-active, .dst-btn-active:hover { background: var(--dst-accent); color: var(--dst-accent-fg); }
+
+/* ---------- theater mode (watch page) ---------- */
+
+/* Narrow the left sidebar to its icons. Dreaming sizes the sidebar, top bar and page padding
+   from --sidebar-width, so changing it moves everything together. */
+html.dst-theater { --sidebar-width: 96px !important; }
+html.dst-theater [data-testid="sidebar"] a > p {   /* link labels: hidden on screen, still read aloud */
+  position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important;
+  clip-path: inset(50%) !important; white-space: nowrap !important;
+}
+html.dst-theater [data-testid="sidebar"] > a:first-child { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; }
+html.dst-theater [data-testid="sidebar"] > a:first-child img { width: 48px !important; height: 48px !important; margin: 0 !important; }
+
+html.dst-theater .ds-watch-page { max-width: none !important; }
+html.dst-theater .ds-watch-page__sections { flex-wrap: wrap !important; }
+html.dst-theater .ds-video-section,
+html.dst-theater .ds-playlist-section { flex: 1 1 100% !important; width: 100% !important; max-width: none !important; }
+/* Below the video the playlist no longer gets its height from the row, so give it one (it scrolls inside). */
+html.dst-theater .ds-playlist-section { height: min(70vh, 720px) !important; }
+/* Keep the whole video on screen: no taller than the window minus the top bar. */
+html.dst-theater .ds-video-section__embed { width: 100%; max-width: calc((100vh - 120px) * 16 / 9); margin: 0 auto; }
+
+.dst-browse-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 12px 0 4px;
+}
+.dst-hint { font-size: 14px; color: var(--dst-muted); }
+
+/* "Transcribe next [slider] min" */
+.dst-next { display: inline-flex; align-items: center; gap: 10px; }
+.dst-next[hidden] { display: none; }
+.dst-next-slider { width: 140px; accent-color: var(--dst-accent); cursor: pointer; }
+.dst-next-slider:disabled { opacity: 0.5; cursor: default; }
+.dst-next-btn { font-variant-numeric: tabular-nums; }
+.dst-btn:disabled { opacity: 0.6; cursor: progress; }
+.dst-next-pick .ds-video-thumbnail { outline: 3px solid light-dark(#c2410c, #fb923c); outline-offset: 2px; border-radius: 12px; }
+
+/* ---------- selection mode on video cards ---------- */
+
+.dst-selectable { position: relative; cursor: pointer; }
+.dst-selectable * { cursor: pointer; }
+.dst-check {
+  --dst-accent: light-dark(#c2410c, #fb923c);
+  position: absolute; top: 10px; left: 10px; z-index: 5;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, 0.35); border: 2px solid #ffffff; color: transparent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+.dst-check .dst-icon { width: 16px; height: 16px; }
+.dst-selected .dst-check { background: var(--dst-accent); border-color: #ffffff; color: #ffffff; }
+.dst-selected .ds-video-thumbnail { outline: 3px solid light-dark(#c2410c, #fb923c); outline-offset: 2px; border-radius: 12px; }
+
+/* ---------- menu ---------- */
+
+.dst-menu {
+  position: fixed; z-index: 2147483000;
+  width: 290px; max-width: calc(100vw - 16px);
+  padding: 8px; box-sizing: border-box;
+  background: var(--dst-surface); color: var(--dst-fg);
+  border: 1px solid var(--dst-border); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.dst-menu-head { padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+.dst-menu-title { font-size: 14px; font-weight: 600; }
+.dst-menu-sub { font-size: 12px; color: var(--dst-muted); }
+.dst-menu-sub.dst-error { color: light-dark(#b42318, #f97066); }
+.dst-menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 44px; padding: 0 12px; box-sizing: border-box;
+  border: 0; border-radius: 8px; background: none; color: inherit;
+  font: inherit; font-size: 14px; text-align: start; cursor: pointer;
+}
+.dst-menu-item:hover { background: var(--dst-hover); }
+.dst-menu-item[aria-expanded="true"] { background: var(--dst-tint); color: var(--dst-accent); font-weight: 600; }
+.dst-menu-item[aria-expanded="true"] > .dst-icon:last-child { transform: rotate(180deg); }
+.dst-menu-label { flex: 1; }
+.dst-menu-hint { font-size: 12px; color: var(--dst-muted); }
+.dst-formats { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 26px; }
+.dst-formats[hidden] { display: none; }
+.dst-formats .dst-menu-item { min-height: 40px; }
+
+/* ---------- action bar (selection mode) ---------- */
+
+.dst-action-bar {
+  position: fixed; z-index: 2147482000;
+  left: 50%; bottom: 24px; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center;
+  padding: 10px 10px 10px 20px; border-radius: 16px;
+  background: var(--dst-surface); color: var(--dst-fg);
+  border: 1px solid var(--dst-border); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+.dst-bar-status { font-size: 14px; font-weight: 600; min-width: 10ch; }
+.dst-bar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.dst-bar-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 14px; border-radius: 10px;
+  border: 1px solid var(--dst-border); background: var(--dst-surface); color: var(--dst-fg);
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.dst-bar-btn:hover:not(:disabled) { background: var(--dst-hover); }
+.dst-bar-btn:disabled { opacity: 0.45; cursor: default; }
+.dst-bar-primary { background: var(--dst-accent); border-color: var(--dst-accent); color: var(--dst-accent-fg); }
+.dst-bar-primary:hover:not(:disabled) { background: var(--dst-accent); filter: brightness(1.08); }
+.dst-bar-close { padding: 0 12px; }
+
+/* ---------- toast ---------- */
+
+.dst-toast {
+  position: fixed; z-index: 2147483001; left: 50%; top: 20px;
+  transform: translate(-50%, -12px); opacity: 0; pointer-events: none;
+  max-width: min(440px, calc(100vw - 32px)); padding: 12px 16px; border-radius: 10px;
+  background: light-dark(#1d1d1f, #f4f4f5); color: light-dark(#ffffff, #1d1d1f);
+  font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.18s, transform 0.18s;
+}
+.dst-toast.dst-show { opacity: 1; transform: translate(-50%, 0); }
+.dst-toast-error { background: light-dark(#b42318, #f97066); color: light-dark(#ffffff, #1d1d1f); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dst-toast { transition: none; }
+}

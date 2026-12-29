@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transcript</title>
+<link rel="stylesheet" href="transcript.css">
+<style id="doc-css"></style>
+</head>
+<body>
+<header class="toolbar" role="toolbar">
+  <div class="toolbar-title" id="summary"></div>
+  <div class="toolbar-actions">
+    <button type="button" class="tb-btn" id="copy" data-i18n="actionCopy"></button>
+    <div class="export">
+      <button type="button" class="tb-btn" id="export" aria-haspopup="menu" aria-expanded="false"><span data-i18n="actionExport"></span> ▾</button>
+      <div class="export-menu" id="export-menu" role="menu" hidden>
+        <button type="button" role="menuitem" data-format="html"><span data-i18n="formatHtml"></span><small>.html</small></button>
+        <button type="button" role="menuitem" data-format="txt"><span data-i18n="formatTxt"></span><small>.txt</small></button>
+        <button type="button" role="menuitem" data-format="md"><span data-i18n="formatMd"></span><small>.md</small></button>
+      </div>
+    </div>
+    <button type="button" class="tb-btn tb-primary" id="pdf" data-i18n="saveAsPdf"></button>
+  </div>
+</header>
+<div class="tip" id="tip" data-i18n="pdfTip" hidden></div>
+<div class="notice" id="notice" role="status" hidden></div>
+<main id="doc"></main>
+<script src="core.js"></script>
+<script src="shared.js"></script>
+<script src="transcript.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="head">
+  <img src="../icons/icon-32.png" alt="" width="28" height="28">
+  <div>
+    <div class="head-title" data-i18n="extName"></div>
+    <div class="head-sub" data-i18n="popupUnofficial"></div>
+  </div>
+</header>
+
+<section id="view-main" class="view" hidden>
+  <div class="block">
+    <h2 data-i18n="popupNextTitle"></h2>
+    <p class="hint" data-i18n="popupNextHint"></p>
+    <button type="button" class="secondary" id="go-browse" data-i18n="popupGoBrowse"></button>
+  </div>
+
+  <div class="block" id="words-block">
+    <h2 id="words-title"></h2>
+    <p class="hint" data-i18n="wordsIntro"></p>
+    <div class="status" id="words-status" role="status" aria-live="polite"></div>
+    <div class="bar" id="words-bar" hidden><div class="fill" id="words-fill"></div></div>
+    <button type="button" class="secondary" id="words-btn"></button>
+    <div id="words-options">
+      <label class="switch-row">
+        <span class="switch-label" data-i18n="wordsShow"></span>
+        <input type="checkbox" role="switch" id="vocab">
+      </label>
+      <fieldset>
+        <legend data-i18n="wordsRareSetting"></legend>
+        <div class="chips" id="rare"></div>
+      </fieldset>
+      <button type="button" class="link danger" id="words-delete" data-i18n="wordsDelete"></button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 data-i18n="settingsTitle"></h2>
+    <label class="switch-row">
+      <span>
+        <span class="switch-label" data-i18n="theaterMode"></span>
+        <span class="hint" data-i18n="settingTheaterHint"></span>
+      </span>
+      <input type="checkbox" role="switch" id="theater">
+    </label>
+    <label class="switch-row">
+      <span>
+        <span class="switch-label" data-i18n="settingStills"></span>
+        <span class="hint" data-i18n="settingStillsHint"></span>
+      </span>
+      <input type="checkbox" role="switch" id="stills">
+    </label>
+    <fieldset id="gap-box">
+      <legend data-i18n="settingStillGap"></legend>
+      <div class="chips" id="gap"></div>
+    </fieldset>
+  </div>
+</section>
+
+<!-- Export history -->
+<section id="view-history" class="view" hidden>
+  <div class="history-head">
+    <button type="button" class="icon-btn" id="history-back" data-i18n-label="back">‹</button>
+    <h2 data-i18n="historyTitle"></h2>
+    <button type="button" class="secondary small" id="history-csv" data-i18n="historyCsv"></button>
+  </div>
+  <ol id="history-list" class="history-list"></ol>
+  <p class="hint" id="history-empty" data-i18n="historyEmpty" hidden></p>
+  <p class="hint" data-i18n="historyNote"></p>
+  <button type="button" class="link danger" id="history-clear" data-i18n="historyClear"></button>
+</section>
+
+<footer class="foot" id="foot" hidden>
+  <span id="last-export"></span>
+  <button type="button" class="link" id="history-open" data-i18n="historyTitle"></button>
+</footer>
+
+<script src="core.js"></script>
+<script src="shared.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

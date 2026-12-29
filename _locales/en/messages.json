@@ -1,0 +1,426 @@
+{
+  "extName": {
+    "message": "Transcripts for Dreaming",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Copy, print or export transcripts of Dreaming Spanish and French videos. Unofficial.",
+    "description": "Store description (132 chars max)"
+  },
+  "actionTitle": {
+    "message": "Transcripts for Dreaming",
+    "description": "Toolbar button tooltip"
+  },
+  "btnTranscript": {
+    "message": "Transcript",
+    "description": "Button on a video page"
+  },
+  "menuHeading": {
+    "message": "This video's transcript",
+    "description": "Menu heading"
+  },
+  "menuLoading": {
+    "message": "Loading…",
+    "description": "While loading"
+  },
+  "copyTranscript": {
+    "message": "Copy transcript",
+    "description": "Menu item"
+  },
+  "openTranscript": {
+    "message": "Open transcript",
+    "description": "Menu item"
+  },
+  "exportTranscript": {
+    "message": "Export transcript",
+    "description": "Menu item that shows the formats"
+  },
+  "formatPdf": {
+    "message": "PDF",
+    "description": "Export format"
+  },
+  "formatHtml": {
+    "message": "Web page",
+    "description": "Export format"
+  },
+  "formatTxt": {
+    "message": "Plain text",
+    "description": "Export format"
+  },
+  "formatMd": {
+    "message": "Markdown",
+    "description": "Export format"
+  },
+  "selectMultiple": {
+    "message": "Transcribe multiple videos",
+    "description": "Button on the browse page"
+  },
+  "selectHint": {
+    "message": "Tap videos to select them",
+    "description": "Shown while selecting"
+  },
+  "selectNone": {
+    "message": "Select videos",
+    "description": "Action bar, nothing selected"
+  },
+  "selectedCount": {
+    "message": "$1 selected",
+    "description": "$1 = number of videos"
+  },
+  "selectedCountOne": {
+    "message": "$1 selected",
+    "description": "Exactly one video"
+  },
+  "fetchingProgress": {
+    "message": "Getting transcript $1 of $2…",
+    "description": "$1 = current, $2 = total"
+  },
+  "actionCopy": {
+    "message": "Copy",
+    "description": "Button"
+  },
+  "actionOpen": {
+    "message": "Open",
+    "description": "Button"
+  },
+  "actionExport": {
+    "message": "Export",
+    "description": "Button"
+  },
+  "cancel": {
+    "message": "Cancel",
+    "description": "Button"
+  },
+  "back": {
+    "message": "Back",
+    "description": "Back button label"
+  },
+  "nextSliderLabel": {
+    "message": "Minutes to transcribe",
+    "description": "Slider, read by screen readers"
+  },
+  "nextButton": {
+    "message": "Transcribe next $1",
+    "description": "$1 = a length like \"60 min\""
+  },
+  "nextMenuTitle": {
+    "message": "Your next $1 in this list",
+    "description": "Menu heading; $1 = a length like \"60 min\""
+  },
+  "nextFollowsFilters": {
+    "message": "Follows your filters and sort order",
+    "description": "Menu note"
+  },
+  "nextShort": {
+    "message": "Only $1 of unwatched videos in this list",
+    "description": "Not enough videos; $1 = a length like \"42 min\""
+  },
+  "stillsProgress": {
+    "message": "Adding still $1 of $2…",
+    "description": "$1 = current, $2 = total"
+  },
+  "toastCopied": {
+    "message": "Copied $1 words",
+    "description": "$1 = word count"
+  },
+  "toastOpened": {
+    "message": "Transcript opened in a new tab",
+    "description": "After opening the transcript tab"
+  },
+  "toastDownloaded": {
+    "message": "Download started",
+    "description": "After a download starts"
+  },
+  "errNotLoggedIn": {
+    "message": "Log in to Dreaming in this tab, then try again.",
+    "description": "Error"
+  },
+  "errNetwork": {
+    "message": "Couldn't reach Dreaming. Check your connection.",
+    "description": "Error"
+  },
+  "errNoMatches": {
+    "message": "No unwatched videos in this list.",
+    "description": "Error"
+  },
+  "errCopyFailed": {
+    "message": "Couldn't copy here, so the transcript opened in a new tab. Use Copy there.",
+    "description": "Error"
+  },
+  "errCopyFailedPage": {
+    "message": "Couldn't copy. Click the page, then try again.",
+    "description": "Error"
+  },
+  "errGeneric": {
+    "message": "Something went wrong ($1).",
+    "description": "$1 = technical detail"
+  },
+  "errJobMissing": {
+    "message": "This transcript is no longer available. Create it again from Dreaming.",
+    "description": "Transcript tab opened without data"
+  },
+  "docWords": {
+    "message": "$1 words",
+    "description": "$1 = number"
+  },
+  "docVideos": {
+    "message": "$1 videos",
+    "description": "$1 = number"
+  },
+  "docVideosOne": {
+    "message": "$1 video",
+    "description": "Exactly one video"
+  },
+  "docWordsOne": {
+    "message": "$1 word",
+    "description": "Exactly one word"
+  },
+  "docMinutes": {
+    "message": "$1 min",
+    "description": "$1 = number"
+  },
+  "docSeconds": {
+    "message": "$1 sec",
+    "description": "$1 = number"
+  },
+  "docTitleNext": {
+    "message": "Next $1 minutes · $2",
+    "description": "$1 = minutes, $2 = date"
+  },
+  "docTitleSelection": {
+    "message": "Selected videos · $1",
+    "description": "$1 = date"
+  },
+  "docStoppedAt": {
+    "message": "You stopped at",
+    "description": "Followed by a time like 2:41"
+  },
+  "docOpenOnDreaming": {
+    "message": "open on Dreaming",
+    "description": "Link"
+  },
+  "docNoSubtitles": {
+    "message": "No subtitles for this video.",
+    "description": "Video has no subtitles"
+  },
+  "level_superbeginner": {
+    "message": "Superbeginner",
+    "description": "Level"
+  },
+  "level_beginner": {
+    "message": "Beginner",
+    "description": "Level"
+  },
+  "level_intermediate": {
+    "message": "Intermediate",
+    "description": "Level"
+  },
+  "level_advanced": {
+    "message": "Advanced",
+    "description": "Level"
+  },
+  "saveAsPdf": {
+    "message": "Save as PDF",
+    "description": "Button"
+  },
+  "pdfTip": {
+    "message": "In the print dialog choose “Save as PDF”. Turn off “Headers and footers” for a clean page.",
+    "description": "Shown with the print dialog"
+  },
+  "popupUnofficial": {
+    "message": "Unofficial · not made by Dreaming",
+    "description": "Under the name"
+  },
+  "popupNextTitle": {
+    "message": "Transcribe your next videos",
+    "description": "Heading"
+  },
+  "popupNextHint": {
+    "message": "On Dreaming's Browse page, use “Transcribe next …” under the filters. It follows the filters and sort order you chose there.",
+    "description": "Explains where the feature is"
+  },
+  "popupGoBrowse": {
+    "message": "Go to the Browse page",
+    "description": "Button"
+  },
+  "settingsTitle": {
+    "message": "Settings",
+    "description": "Heading"
+  },
+  "settingStills": {
+    "message": "Add video stills",
+    "description": "Switch"
+  },
+  "settingStillsHint": {
+    "message": "A frame from the video every so often, in PDF, web page and Open. Takes a little longer.",
+    "description": "Under the switch"
+  },
+  "theaterMode": {
+    "message": "Theater mode",
+    "description": "Watch page button and popup switch"
+  },
+  "settingTheaterHint": {
+    "message": "A bigger video: the menu on the left shrinks to icons and the playlist moves below. Also a button next to the video.",
+    "description": "Under the switch"
+  },
+  "settingStillGap": {
+    "message": "One still every",
+    "description": "Label for the choices 15 s / 30 s / 1 min / 2 min"
+  },
+  "popupLastExport": {
+    "message": "Last export: $1",
+    "description": "$1 = date and time"
+  },
+  "lang_es": {
+    "message": "Spanish",
+    "description": "Language name"
+  },
+  "lang_fr": {
+    "message": "French",
+    "description": "Language name"
+  },
+  "wordsTitle": {
+    "message": "New and rare words ($1)",
+    "description": "Popup heading; $1 = language name"
+  },
+  "wordsIntro": {
+    "message": "Marks words you haven't heard in any video you've watched (new) and words you've heard only a few times (rare). Needs a word history, built once from your watched videos. Only word counts are kept, in this browser.",
+    "description": "Popup explanation"
+  },
+  "wordsNotBuilt": {
+    "message": "Not built yet. It goes slowly to spare Dreaming's servers: about 20 minutes per 500 watched videos, while a Dreaming tab is open.",
+    "description": "Status"
+  },
+  "wordsStarting": {
+    "message": "Starting…",
+    "description": "Status"
+  },
+  "wordsNeedsTab": {
+    "message": "Waiting for a Dreaming tab. Open Dreaming to start.",
+    "description": "Status"
+  },
+  "wordsRunning": {
+    "message": "$1 of $2 watched videos counted · about $3 min left. Keep a Dreaming tab open.",
+    "description": "Status; $1 = done, $2 = total, $3 = minutes left"
+  },
+  "wordsNeedsLogin": {
+    "message": "Paused: log in to Dreaming, then press Resume.",
+    "description": "Status"
+  },
+  "wordsStuck": {
+    "message": "Your Dreaming tab hasn't started. It was probably open before the extension was updated. Reload it to start.",
+    "description": "Status: no tab picked up the sync"
+  },
+  "wordsReloadTab": {
+    "message": "Reload Dreaming tab",
+    "description": "Button"
+  },
+  "wordsPaused": {
+    "message": "Paused at $1 of $2 videos.",
+    "description": "Status; $1 = done, $2 = total"
+  },
+  "wordsWaiting": {
+    "message": "Dreaming's server had a problem, so the sync is resting. It tries again at $1.",
+    "description": "Status; $1 = a time like 3:40 PM"
+  },
+  "wordsDone": {
+    "message": "Built from $1 watched videos · updated $2. Newly watched videos are added automatically.",
+    "description": "Status; $1 = number of videos, $2 = date"
+  },
+  "wordsBuild": {
+    "message": "Build my word history",
+    "description": "Button"
+  },
+  "wordsUpdate": {
+    "message": "Check for new videos now",
+    "description": "Button"
+  },
+  "wordsPause": {
+    "message": "Pause",
+    "description": "Button"
+  },
+  "wordsResume": {
+    "message": "Resume",
+    "description": "Button"
+  },
+  "wordsShow": {
+    "message": "Show new and rare words in transcripts",
+    "description": "Switch"
+  },
+  "wordsRareSetting": {
+    "message": "Rare means heard in fewer than this many videos",
+    "description": "Label for the choices 2 / 3 / 5 / 10"
+  },
+  "wordsDelete": {
+    "message": "Delete word history",
+    "description": "Button"
+  },
+  "wordsDeleteConfirm": {
+    "message": "Delete the word history for this language? You can build it again later.",
+    "description": "Confirm dialog"
+  },
+  "menuNewCount": {
+    "message": "$1 new",
+    "description": "Watch menu summary; $1 = number"
+  },
+  "menuRareCount": {
+    "message": "$1 rare",
+    "description": "Watch menu summary; $1 = number"
+  },
+  "wordsNewTitle": {
+    "message": "New words ($1)",
+    "description": "Transcript heading; $1 = number"
+  },
+  "wordsRareTitle": {
+    "message": "Rare words ($1)",
+    "description": "Transcript heading; $1 = number"
+  },
+  "wordsHeardIn": {
+    "message": "heard in $1 videos",
+    "description": "$1 = number of videos"
+  },
+  "wordsHeardInOne": {
+    "message": "heard in $1 video",
+    "description": "Exactly one video"
+  },
+  "wordsBasis": {
+    "message": "Compared with the $1 videos you've watched. New: never heard in them. Rare: heard in fewer than $2.",
+    "description": "Under the word lists; $1 = videos, $2 = rare limit"
+  },
+  "wordsNone": {
+    "message": "No new or rare words: you've heard every word of this video before.",
+    "description": "No new or rare words"
+  },
+  "historyTitle": {
+    "message": "Export history",
+    "description": "Heading / link"
+  },
+  "historyCsv": {
+    "message": "Download CSV",
+    "description": "Button"
+  },
+  "historyEmpty": {
+    "message": "Nothing exported yet.",
+    "description": "No rows"
+  },
+  "historyNote": {
+    "message": "Kept only in this browser. Lists what you exported, not the transcripts themselves.",
+    "description": "Under the list"
+  },
+  "historyClear": {
+    "message": "Clear history",
+    "description": "Button"
+  },
+  "historyClearConfirm": {
+    "message": "Clear the export history?",
+    "description": "Confirm dialog"
+  },
+  "historyCopied": {
+    "message": "Copied",
+    "description": "Format column"
+  },
+  "historyOpened": {
+    "message": "Opened",
+    "description": "Format column"
+  }
+}
